@@ -40,4 +40,20 @@ describe("NativeWindowStatus", () => {
       );
     });
   });
+
+  it("shows the endpoint in a modal when the copy button is clicked", () => {
+    render(
+      <NativeWindowStatus
+        profileName="Work"
+        cdpUrl="/api/profiles/profile-1/cdp"
+      />,
+    );
+    fireEvent.click(screen.getByTitle("Copy CDP endpoint URL"));
+    expect(screen.getByText("CDP endpoint URL")).toBeTruthy();
+    expect(
+      screen.getByDisplayValue(
+        `${window.location.protocol}//${window.location.host}/api/profiles/profile-1/cdp`,
+      ),
+    ).toBeTruthy();
+  });
 });
